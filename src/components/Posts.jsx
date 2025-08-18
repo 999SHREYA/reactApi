@@ -1,8 +1,10 @@
 import { useEffect, useState } from "react";
 import { deletePost, getPost } from "../api/PostApi";
+import Form from "./Form";
 
 const Posts = () => {
   const [data, setData] = useState([]);
+  const [updateDataApi, setUpdateDataApi] = useState({})
   const getPostData = async () => {
     try {
       const res = await getPost();
@@ -29,16 +31,23 @@ const Posts = () => {
     
   };
 
-  const handleEditPost = () =>{
-    try {
+  const handleUpdatePost = (ele) => setUpdateDataApi(ele)
+//     try {
+
         
+//     } catch (error) {
         
-    } catch (error) {
-        
-    }
-  }
+//     }
+//   }
   return (
     <>
+
+    <section>
+
+        <Form data={data} setData={setData} updateDataApi={updateDataApi} setUpdateDataApi={setUpdateDataApi}/>
+    </section>
+
+    <section>
       <ul>
         {data.map((ele) => {
           const { id, title, body } = ele;
@@ -49,11 +58,13 @@ const Posts = () => {
 
               <button onClick={() => handleDeletePost(id)}>Delete</button>
 
-              <button onClick={()=> handleEditPost(id)}>Edit</button>
+              <button onClick={()=> handleUpdatePost(ele)}>Edit</button>
             </li>
           );
         })}
       </ul>
+
+      </section>
     </>
   );
 };

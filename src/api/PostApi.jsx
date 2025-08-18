@@ -16,3 +16,7 @@ export const deletePost = (id) => {
 export const editPost = (id) =>{
     return api.put(`/posts/${id}`)
 }
+
+export const postData = (post) => {
+    return api.post("/posts", post)
+}
